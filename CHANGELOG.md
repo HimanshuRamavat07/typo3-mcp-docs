@@ -2,7 +2,7 @@
 
 All notable changes to the `ms_mcp_docs` extension will be documented in this file.
 
-## [Unreleased]
+## [1.2.0] - 2026-06-23
 
 ### Added
 - `mcp-docs:refresh-tokens` console command (schedulable) that proactively renews stored
