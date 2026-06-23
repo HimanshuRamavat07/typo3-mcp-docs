@@ -88,7 +88,16 @@ class McpDocsController extends ActionController
         return $this->htmlResponse();
     }
 
-    /** @param array{mcpApiKey?: string} $settings */
+    /**
+     * @param array{
+     *     mcpServerUrl?: string,
+     *     mcpApiKey?: string,
+     *     authType?: string,
+     *     description?: string,
+     *     displayMode?: string,
+     *     filterTools?: string,
+     *  } $settings
+     */
     private function resolveAuthToken(string $serverUrl, string $authType, array $settings): ?string
     {
         if ($authType === 'oauth') {

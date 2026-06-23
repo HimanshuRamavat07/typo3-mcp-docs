@@ -12,7 +12,7 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 final class OAuthStatusElement extends AbstractFormElement
 {
-    /** @return array{html: string} */
+    /** @return array<array-key, mixed> */
     public function render(): array
     {
         $result = $this->initializeResultArray();
