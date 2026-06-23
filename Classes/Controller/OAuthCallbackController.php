@@ -46,7 +46,15 @@ final readonly class OAuthCallbackController
         try {
             $metadata = $this->oAuthTokenService->discoverOAuthMetadata($serverUrl);
 
-            $callbackUrl = (string) $this->uriBuilder->buildUriFromRoute('msmcpdocs_oauth_callback');
+            // The OAuth redirect_uri must be an absolute URL (RFC 6749 §3.1.2): the
+            // authorization server stores it at registration and the browser follows it
+            // verbatim. buildUriFromRoute() defaults to ABSOLUTE_PATH ("/typo3/…"), which
+            // the server rejects as an invalid redirect_uri — so force ABSOLUTE_URL.
+            $callbackUrl = (string) $this->uriBuilder->buildUriFromRoute(
+                'msmcpdocs_oauth_callback',
+                [],
+                UriBuilder::ABSOLUTE_URL,
+            );
 
             $clientData = $this->oAuthTokenService->registerClient($metadata, $callbackUrl);
             $clientId = $clientData['client_id'];
@@ -113,7 +121,13 @@ final readonly class OAuthCallbackController
                 registrationEndpoint: $stateData['metadata']['registrationEndpoint'],
             );
 
-            $callbackUrl = (string) $this->uriBuilder->buildUriFromRoute('msmcpdocs_oauth_callback');
+            // Must be byte-for-byte identical to the redirect_uri sent during the authorize
+            // step (the token endpoint compares them), hence the same ABSOLUTE_URL build.
+            $callbackUrl = (string) $this->uriBuilder->buildUriFromRoute(
+                'msmcpdocs_oauth_callback',
+                [],
+                UriBuilder::ABSOLUTE_URL,
+            );
 
             $tokenResponse = $this->oAuthTokenService->exchangeCodeForTokens(
                 metadata: $metadata,

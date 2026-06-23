@@ -52,6 +52,26 @@ When using OAuth, the extension performs the full OAuth 2.0 authorization code f
 
 To set up OAuth: select **OAuth** as auth type, save the content element, then click the **Authorize** button.
 
+### Keeping authorizations alive
+
+Access tokens are refreshed on demand when a page renders, but a content element that
+is not viewed for a while can still let its refresh token lapse and require manual
+re-authorization. The extension ships a console command that proactively renews every
+stored token before it expires:
+
+```bash
+vendor/bin/typo3 mcp-docs:refresh-tokens
+```
+
+Register it as a TYPO3 **Scheduler** task (*Execute console commands*) — or a system
+cron — running more frequently than the authorization server's refresh-token lifetime
+(daily is a safe default). Because the server rotates the refresh token on every
+exchange, a regular schedule keeps each content element authorized indefinitely without
+any manual step.
+
+By default the command refreshes tokens expiring within the next 24 hours; tune this
+with `--lead-time <seconds>`.
+
 ## Customization
 
 ### Templates

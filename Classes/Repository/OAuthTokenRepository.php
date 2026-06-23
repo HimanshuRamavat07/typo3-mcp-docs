@@ -36,6 +36,21 @@ final readonly class OAuthTokenRepository implements OAuthTokenRepositoryInterfa
         return $row !== false ? $row : null;
     }
 
+    /** @return list<array{content_element_uid: int, server_url: string, client_id: string, access_token: string, refresh_token: string, expires_at: int}> */
+    public function findAll(): array
+    {
+        $queryBuilder = $this->connectionPool->getQueryBuilderForTable(self::TableName);
+
+        /** @var list<array{content_element_uid: int, server_url: string, client_id: string, access_token: string, refresh_token: string, expires_at: int}> $rows */
+        $rows = $queryBuilder
+            ->select('*')
+            ->from(self::TableName)
+            ->executeQuery()
+            ->fetchAllAssociative();
+
+        return $rows;
+    }
+
     public function save(
         int $contentElementUid,
         string $serverUrl,

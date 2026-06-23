@@ -25,3 +25,10 @@ services:
   MarekSkopal\MsMcpDocs\Service\OAuthTokenService:
     arguments:
       $cache: '@cache.msmcpdocs'
+
+  MarekSkopal\MsMcpDocs\Command\RefreshTokensCommand:
+    tags:
+      - name: 'console.command'
+        command: 'mcp-docs:refresh-tokens'
+        description: 'Refresh stored MCP OAuth tokens that are nearing expiry so authorizations never lapse'
+        schedulable: true

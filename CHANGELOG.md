@@ -2,6 +2,18 @@
 
 All notable changes to the `ms_mcp_docs` extension will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- `mcp-docs:refresh-tokens` console command (schedulable) that proactively renews stored
+  OAuth tokens before they expire, keeping content elements authorized indefinitely
+- `OAuthTokenRepository::findAll()` to enumerate stored tokens
+
+### Fixed
+- OAuth `redirect_uri` is now built as an absolute URL (`ABSOLUTE_URL`) instead of an
+  absolute path. The authorization server rejected the relative path as an invalid
+  `redirect_uri`, which broke client registration and the authorization flow.
+
 ## [1.1.1] - 2026-04-19
 
 ### Added

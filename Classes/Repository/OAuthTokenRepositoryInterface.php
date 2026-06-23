@@ -9,6 +9,9 @@ interface OAuthTokenRepositoryInterface
     /** @return array{content_element_uid: int, server_url: string, client_id: string, access_token: string, refresh_token: string, expires_at: int}|null */
     public function findByContentElementUid(int $contentElementUid): ?array;
 
+    /** @return list<array{content_element_uid: int, server_url: string, client_id: string, access_token: string, refresh_token: string, expires_at: int}> */
+    public function findAll(): array;
+
     public function save(
         int $contentElementUid,
         string $serverUrl,
