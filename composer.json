@@ -1,7 +1,7 @@
 {
     "name": "marekskopal/typo3-mcp-docs",
     "type": "typo3-cms-extension",
-    "description": "MCP documentation plugin for TYPO3 CMS",
+    "description": "MCP Docs - MCP documentation plugin for TYPO3 CMS",
     "keywords": [
         "TYPO3",
         "mcp",
@@ -45,7 +45,11 @@
     },
     "extra": {
         "typo3/cms": {
-            "extension-key": "ms_mcp_docs"
+            "extension-key": "ms_mcp_docs",
+            "version": "1.2.0",
+            "Package": {
+                "providesPackages": {}
+            }
         }
     },
     "config": {
